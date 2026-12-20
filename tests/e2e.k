@@ -20,5 +20,10 @@ fn main() {
     assert(io_endian::write_be(0x1234, 2, be_buf) == 0);
     assert(io_endian::read_be(be_buf[..], 0, 2, v) == 0 && v == 0x1234);
     assert(io_endian::read_le(be_buf[..], 0, 2, v) == 0 && v == 0x3412);
+
+    // 04: read_be error paths & ok diagnostic
+    assert(io_endian::read_be(be_buf[..], 0, 3, v) == 1);
+    assert(io_endian::read_be(be_buf[..], 1, 4, v) == 2);
+    assert(io_endian::endian_diagnostic(0) == "ok");
     print("E2E OK");
 }

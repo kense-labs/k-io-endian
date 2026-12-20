@@ -16,7 +16,7 @@ fn decode_le(buf: const u8[:], off: i64, width: i64) -> u64 {
 fn decode_be(buf: const u8[:], off: i64, width: i64) -> u64 {
     var acc: u64 = 0;
     for i in width {
-        acc = (acc << 8) | (buf[off + i] as u64);
+        acc = (acc << 8) | (buf[off + i]);
     }
     return acc;
 }
