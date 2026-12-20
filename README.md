@@ -1,6 +1,6 @@
 # k-io-endian
 
-K0017 · 字节序转换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0017 · 字节序转换 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 1/2/4/8 字节小端与大端无符号整数编解码，严格校验宽度与缓冲剩余长度，保证写入后读回值完全一致。
 
@@ -11,7 +11,7 @@ K0017 · 字节序转换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import io_endian;`：
 
 ```sh
-k add kense-labs/k-io-endian --version "^0.1.0"
+k add kense-labs/k-io-endian --version "^0.1.1"
 k lock
 k audit
 ```
