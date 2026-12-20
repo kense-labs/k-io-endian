@@ -1,6 +1,6 @@
 namespace io_endian;
 import std;
-import .internal.core;
+import .internal.io_endian_core;
 
 struct EndianHeader {
     width:  i64  = 4,
@@ -21,30 +21,30 @@ fn read_le(buf: const u8[:], offset: i64, width: i64, out: u64&) -> i64 {
     if offset < 0 || offset > buf.len || width > buf.len - offset {
         return 2;
     }
-    out = core::decode_le(buf, offset, width);
+    out = io_endian_core::decode_le(buf, offset, width);
     return 0;
 }
 
 fn read_be(buf: const u8[:], offset: i64, width: i64, out: u64&) -> i64 {
     out = 0;
-    if !core::valid_width(width) {
+    if !io_endian_core::valid_width(width) {
         return 1;
     }
     if offset < 0 || offset > buf.len || width > buf.len - offset {
         return 2;
     }
-    out = core::decode_be(buf, offset, width);
+    out = io_endian_core::decode_be(buf, offset, width);
     return 0;
 }
 
 fn write_le(val: u64, width: i64, out: u8[>..]&) -> i64 {
-    if !core::valid_width(width) { return 1; }
-    core::encode_le(val, width, out);
+    if !io_endian_core::valid_width(width) { return 1; }
+    io_endian_core::encode_le(val, width, out);
     return 0;
 }
 
 fn write_be(val: u64, width: i64, out: u8[>..]&) -> i64 {
-    if !core::valid_width(width) { return 1; }
-    core::encode_be(val, width, out);
+    if !io_endian_core::valid_width(width) { return 1; }
+    io_endian_core::encode_be(val, width, out);
     return 0;
 }

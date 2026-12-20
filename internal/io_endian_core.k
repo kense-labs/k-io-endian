@@ -1,4 +1,4 @@
-namespace core;
+namespace io_endian_core;
 import std;
 
 fn valid_width(w: i64) -> bool {
