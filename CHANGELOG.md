@@ -2,6 +2,11 @@
 
 All notable changes to `k-io-endian` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `swap_bytes`, `write_le_at`, `write_be_at`, `read_with`, and `write_with` to `io_endian`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

@@ -25,5 +25,19 @@ fn main() {
     assert(io_endian::read_be(be_buf[..], 0, 3, v) == 1);
     assert(io_endian::read_be(be_buf[..], 1, 4, v) == 2);
     assert(io_endian::endian_diagnostic(0) == "ok");
+
+    // 05: swap_bytes, write_le_at, write_be_at, read_with, write_with
+    var sw: u64 = 0;
+    assert(io_endian::swap_bytes(0x12345678, 4, sw) == 0 && sw == 0x78563412);
+    assert(io_endian::swap_bytes(0x0102030405060708, 8, sw) == 0 && sw == 0x0807060504030201);
+    assert(io_endian::swap_bytes(0, 3, sw) == 1);
+    var fixed: u8[8] = [0; 8];
+    assert(io_endian::write_le_at(fixed[..], 2, 0xAABBCCDD, 4) == 0);
+    assert(io_endian::read_le(fixed[..], 2, 4, v) == 0 && v == 0xAABBCCDD);
+    assert(io_endian::write_be_at(fixed[..], 0, 0x1122, 2) == 0);
+    let hdr = io_endian::EndianHeader { width: 2, little: false };
+    assert(io_endian::read_with(fixed[..], 0, hdr, v) == 0 && v == 0x1122);
+    var wbuf: u8[>..] = [];
+    assert(io_endian::write_with(0x1122, hdr, wbuf) == 0 && wbuf[..] == fixed[0..2]);
     print("E2E OK");
 }

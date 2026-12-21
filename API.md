@@ -3,8 +3,16 @@
 建议导入名为 `io_endian`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_le(input, options) -> Result
-endian_diagnostic(error) -> Diagnostic
+read_le(buf, offset, width, out&) -> i64
+read_be(buf, offset, width, out&) -> i64
+write_le(val, width, out&) -> i64
+write_be(val, width, out&) -> i64
+write_le_at(dst, offset, val, width) -> i64
+write_be_at(dst, offset, val, width) -> i64
+swap_bytes(val, width, out&) -> i64
+read_with(buf, offset, hdr, out&) -> i64
+write_with(val, hdr, out&) -> i64
+endian_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

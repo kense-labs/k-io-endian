@@ -32,4 +32,20 @@ fn main() {
             }
         }
     }
+    let vw: i64[4] = [1, 2, 4, 8];
+    for i in 4 {
+        let w = vw[i];
+        var le_v: u64 = 0;
+        var be_v: u64 = 0;
+        var sw_v: u64 = 0;
+        var dst: u8[8] = [0; 8];
+        let r1 = io_endian::read_le(raw[0..8], 0, w, le_v);
+        let r2 = io_endian::read_be(raw[0..8], 0, w, be_v);
+        let r3 = io_endian::swap_bytes(le_v, w, sw_v);
+        let r4 = io_endian::write_le_at(dst[..], 0, le_v, w);
+        let r5 = io_endian::write_be_at(dst[..], 0, be_v, w);
+        let ok = r1 == 0 && r2 == 0 && r3 == 0 && r4 == 0 && r5 == 0 && sw_v == be_v && dst[0..w] == raw[0..w];
+        law(k, true, ok, ok);
+        k += 1;
+    }
 }
