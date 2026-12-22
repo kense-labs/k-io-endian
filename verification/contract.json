@@ -4,5 +4,12 @@
   "mutant": [
     "if width != 1 && width != 2 && width != 4 && width != 8",
     "if width != 1 && width != 2 && width != 4"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 179,
+    "prefix": 178,
+    "previousFull": 175,
+    "previousSource": "b40b5cb626b746f74c0aec7dea1c89931d83114d",
+    "preservedRowsSha256": "fc56947a805c70b6de0a266eb6afca877ac36f8e2a28477b31c3440f7f781298"
+  }
 }
